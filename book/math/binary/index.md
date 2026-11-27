@@ -21,7 +21,7 @@ digraph G {
 }
 ```
 
-关于$STL$的中`<bitset>`,请查看**语法篇**
+关于 STL 中的 `<bitset>`，请查看**语法篇**。
 
 ## 知识网络
 
@@ -53,14 +53,14 @@ digraph G {
 
 **常用位运算符:**
 
-| 运行符     | 名称     |
+| 运算符     | 名称     |
 |------------|----------|
 | `>>`       | 右移     |
 | `<<`       | 左移     |
-| `& `       | 按位与   |
+| `&`        | 按位与   |
 | `|`        | 按位或   |
-| `^ `       | 按位异或 |
-| `~ `       | 按位取反 |
+| `^`        | 按位异或 |
+| `~`        | 按位取反 |
 
 注意位运算的优先级都很低
 
@@ -71,7 +71,7 @@ digraph G {
 1011 >> 1  = 101
 ```
 
- - 任何数右移一位相当于除以2:
+ - 非负整数右移一位相当于除以 2:
 
 ```c
 (n >> 1) == (n/2)
@@ -84,10 +84,10 @@ digraph G {
 1 << 1 = 10
 ```
 
-二进制的最低位我们叫第$0$位,`1<<k`,就是把$1$放到第$k$位
+二进制的最低位我们叫第 $0$ 位，`1 << k` 就是把 $1$ 放到第 $k$ 位（当 $k \ge 31$ 时需用 `1LL << k` 或 `1U << k`，避免有符号 `int` 溢出）。
 
 
- - 任何数左移一位相当于乘以2:
+ - 在不溢出的情况下，任何数左移一位相当于乘以 2:
 
 ```c
 (n << 1) == (n * 2)
@@ -109,7 +109,7 @@ digraph G {
 
  - 任何数与$1$按位与都是原来的数
 
-**所以你可以利用这个特点来对特定位置的数时行置$0$**
+**所以你可以利用这个特点来对特定位置的数进行置 $0$**
 ```cpp
 #include <cstdio>
 #include <string>
@@ -194,7 +194,7 @@ int main(){
 
 ### 按位异或特点
 
-**异**或的口决:**异**时为真.
+**异**或的口诀:**异**时为真.
 
 ```
 1 ^ 1 = 0
@@ -248,7 +248,7 @@ int main(){
 
 ### 按位取反特点
 
-没有
+将整数的所有二进制位逐位翻转（$0$ 变 $1$，$1$ 变 $0$），常配合按位与构造清零掩码 `~(1 << k)`。
 
 ### 如何得到连续的低位1
 
@@ -263,38 +263,12 @@ int main(){
 
 ## 进阶
 
-二进制数A第i位置1
+以下默认最低位为第 $0$ 位（从右往左数）：
 
-$$
-x  = x |  (1<<(i-1))
-$$
-
-二进制数A第i位置0
-
-$$
-x  = x \&  ~(1<<(i-1))
-$$
-
-二进制数A前i位取反
-
-```
-x ^ ((1<<i)-1)
-```
-
-二进制数A
-
-## 二进制数A的某一个部分
-
-`0 ^ 1 = 1`,0变1
-`1 ^ 1 = 0`,1变0
-`1 ^ 0 = 1`,1不变
-`0 ^ 0 = 0`,0不变
-
-
-`01010101 ^ 000111 = 01011010`
-
-二进制数A中只保留最低位1后的大小(lowbit)
-`x & (-x)`
+- 二进制数 $x$ 第 $k$ 位置 $1$：`x = x | (1 << k)`
+- 二进制数 $x$ 第 $k$ 位置 $0$：`x = x & ~(1 << k)`
+- 二进制数 $x$ 低 $k$ 位取反：`x = x ^ ((1 << k) - 1)`
+- 二进制数 $x$ 只保留最低位 $1$ 后的值（lowbit）：`x & (-x)`
 
 ## lowbit:得到数字只保留二进制最低位1后形成大小
 
@@ -307,40 +281,30 @@ int lowbit(int a){
 ```
 
 **测试**
-```c
-#include <cstdio>
-#include <cstring>
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
 
-//输出二进制
-void p_bin(int n){
-    char a[20];
-    char b[20] = {0};
-    int idx= 0;
-    while(n){
-        int t = n & 1;
-        a[idx++] = t +'0';
-        n = n >>1;
+// 输出末尾的 len 位二进制
+string p_bin(int n, int len) {
+    string res;
+
+    for (int i = len - 1; i >= 0; i--) {
+        res += (n >> i & 1) + '0';
     }
 
-    int i;
-    for(i=0;i<idx;i++)
-        b[i] = a[idx-i-1];
-
-    printf("%s\n",b);
-
+    return res;
 }
 
-int low_bit(int a){
-    return a&(-a);
+int lowbit(int a) {
+    return a & (-a);
 }
 
-int main(){
-    int i;
-    for(i=1;i<=10;i++){
-        printf("%d:  ",i);
-        p_bin(i);
-        printf("    low_bit: %d  ",low_bit(i));
-        p_bin(low_bit(i));
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        cout << i << ": " << p_bin(i, 4)
+             << "  lowbit: " << lowbit(i) << " " << p_bin(lowbit(i), 4) << "\n";
     }
 
     return 0;
@@ -376,10 +340,10 @@ int numOf1(int n){
 | 4 | 100        | 4&(4-1) =0  |
 
 
-更好的方法
+更好的方法（GCC / Clang 内建函数，`long long` 使用 `__builtin_popcountll`）：
 
-```c++
-_builtin_popcount()
+```cpp
+__builtin_popcount(n)
 ```
 - [_builtin_popcount()计算二进制中多少个1_gaochao1900的专栏-CSDN博客](https://blog.csdn.net/gaochao1900/article/details/5646211)
 
@@ -414,51 +378,35 @@ for (s=A;s;s = (s-1)&A){
 }
 ```
 
-原理:一个数减1后,变得离它近的一个较小的数,然后`&A`,只会保留相应1位置的1,得到一个子集,然后这个子集最次缩小.
-
-
-::: algorithm
-
-`(s-1)&A`
-
-:::
+原理:把一个数减1后,变成离它最近的一个较小的数,然后`&A`,只会保留相应1位置上的1,得到一个子集,然后这个子集逐次缩小.
 
 
 ## 其它神奇操作
 
-### 最高位置1
+### 求最高位 1 的位置
 
-```c
+```cpp
 int high_bit_pos(int n) {
-    if( n == 0) return -1; // 0 没有有效位
-    return sizeof(n)*8 - 1 __builtin_ctz(n);
+    if (n == 0) return -1; // 0 没有有效位
+    return 31 - __builtin_clz((unsigned int)n);
 }
 ```
 
-todo 清除最高位置1
+### 只保留最高位 1
 
-### 只保留最高位置1
-
-```c
-int keep_high_bit(int n){
-    return n & ~(n-1); 
-}
-```
-
-### 清除最低位1
-
-```c
-int clear_low_bit(int n){
-    return n & (n-1);
+```cpp
+int keep_high_bit(int n) {
+    if (n <= 0) return 0;
+    return 1 << (31 - __builtin_clz(n));
 }
 ```
 
 ### 判断是否是2的幂
 
-```c
-int isPowerOf2(int n){
-    return (n & (n-1)) == 0; 
-}   
+```cpp
+bool isPowerOf2(int n) {
+    return n > 0 && (n & (n - 1)) == 0;
+}
 ```
 
 
@@ -480,10 +428,14 @@ bool isOdd(int n){
 
 ### 是否相邻且起点为偶数
 
-也就是证明$l = r-1 \land l \mod 2 = 0$
+也就是判断 $l = r - 1 \land l \bmod 2 = 0$
 
-```c
-bool isEven(int l,int r){
-    return l^r^1;
+```cpp
+bool isAdjacentEvenPair(int l, int r) {
+    return l < r && (l ^ 1) == r;
 }
 ```
+
+## 下一步
+
+用二进制整数表示集合并执行集合运算，见 [[[rbook: binary-set]]]。
