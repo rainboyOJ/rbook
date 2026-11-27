@@ -110,39 +110,33 @@ digraph G {
  - 任何数与$1$按位与都是原来的数
 
 **所以你可以利用这个特点来对特定位置的数时行置$0$**
-```c
+```cpp
 #include <cstdio>
+#include <string>
+#include <iostream>
 #include <cstring>
+using namespace std;
 
-/* num:数   len:长度*/
-char s4_pbin[40];
-char * p_bin(int n,int len){
-    memset(s4_pbin,'0',sizeof(s4_pbin));
-    s4_pbin[len+1] = '\0';
+// 输出末尾的 len 位二进制
+string p_bin(int n,int len){
+    string res;
 
-    while(n && len){
-        s4_pbin[len--] = (n & 1)+'0';
-        n >>=1;
+    for(int i = len-1; i>=0;i--){
+        res += (n >> i & 1) + '0';
     }
-    return s4_pbin+1;
-}
-#define print_bin4(i)               printf("%s", p_bin(i,4))
-#define print_bin8(i)               printf("%s", p_bin(i,8))
-#define print_bin16(i)              printf("%s", p_bin(i,16))
-#define print_bin32(i)              printf("%s", p_bin(i,32))
 
+    return res;
+}
 
 int main(){
     int a = 0b1111;
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
-    // 相让a的第二位置0
+    // 想让a的第二位置0
     a = a & (~0b100);
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
     return 0;
 }
@@ -166,39 +160,33 @@ int main(){
 
 利用这个特点对特定位置的数置$1$
 
-```c
+```cpp
 #include <cstdio>
+#include <string>
+#include <iostream>
 #include <cstring>
+using namespace std;
 
-/* num:数   len:长度*/
-char s4_pbin[40];
-char * p_bin(int n,int len){
-    memset(s4_pbin,'0',sizeof(s4_pbin));
-    s4_pbin[len+1] = '\0';
+// 输出末尾的 len 位二进制
+string p_bin(int n,int len){
+    string res;
 
-    while(n && len){
-        s4_pbin[len--] = (n & 1)+'0';
-        n >>=1;
+    for(int i = len-1; i>=0;i--){
+        res += (n >> i & 1) + '0';
     }
-    return s4_pbin+1;
-}
-#define print_bin4(i)               printf("%s", p_bin(i,4))
-#define print_bin8(i)               printf("%s", p_bin(i,8))
-#define print_bin16(i)              printf("%s", p_bin(i,16))
-#define print_bin32(i)              printf("%s", p_bin(i,32))
 
+    return res;
+}
 
 int main(){
     int a = 0b1000;
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
-    // 相让a的第二位置1
+    // 想让a的第二位置1
     a |= 0b100;
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
     return 0;
 }
@@ -223,39 +211,33 @@ int main(){
 
 利用这个性质可以快速对特定位进行取反
 
-```c
+```cpp
 #include <cstdio>
+#include <string>
+#include <iostream>
 #include <cstring>
+using namespace std;
 
-/* num:数   len:长度*/
-char s4_pbin[40];
-char * p_bin(int n,int len){
-    memset(s4_pbin,'0',sizeof(s4_pbin));
-    s4_pbin[len+1] = '\0';
+// 输出末尾的 len 位二进制
+string p_bin(int n,int len){
+    string res;
 
-    while(n && len){
-        s4_pbin[len--] = (n & 1)+'0';
-        n >>=1;
+    for(int i = len-1; i>=0;i--){
+        res += (n >> i & 1) + '0';
     }
-    return s4_pbin+1;
-}
-#define print_bin4(i)               printf("%s", p_bin(i,4))
-#define print_bin8(i)               printf("%s", p_bin(i,8))
-#define print_bin16(i)              printf("%s", p_bin(i,16))
-#define print_bin32(i)              printf("%s", p_bin(i,32))
 
+    return res;
+}
 
 int main(){
     int a = 0b1000;
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
-    // 相让a的第二位置取反
+    // 想让a的第二位置取反
     a ^= 0b100;
-    printf("a = %d\n",a);
-    print_bin32(a);
-    printf("\n");
+    cout << "a = " << a << "\n";
+    cout << p_bin(a,32) << endl;
 
     return 0;
 }
