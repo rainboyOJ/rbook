@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 422" width="690" height="422" role="img" aria-labelledby="title desc">
+  <title id="title">树状数组的树形结构</title>
+  <desc id="desc">下方为数组 a1 到 a8，上方的 c1 到 c8 与对应下标列对齐。每个节点连接到下标 i 加 lowbit(i) 的父节点，c8 为根，孩子为 c4、c6、c7。粗箭头表示修改位置5时，沿 c5、c6、c8 向上更新。</desc>
+  <defs>
+    <marker id="update-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 8 4 L 1 7" fill="none" stroke="#222222" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="690" height="422" fill="#F2F2F2" stroke="none"/>
+  <!-- 仅连接 i 与 i + lowbit(i)，端点留在节点轮廓外。 -->
+  <g fill="none" stroke-linecap="round">
+    <path data-child="1" data-parent="2" d="M 141.49 288.14 L 177.88 242.65" stroke="#777777" stroke-width="1.4"/>
+    <path data-child="2" data-parent="4" d="M 219.74 205.16 L 315.41 145.37" stroke="#777777" stroke-width="1.4"/>
+    <path data-child="3" data-parent="4" d="M 278.40 284.00 L 329.23 156.93" stroke="#777777" stroke-width="1.4"/>
+    <path data-child="4" data-parent="8" d="M 366.73 121.65 L 600.32 48.65" stroke="#777777" stroke-width="1.4"/>
+    <path data-child="5" data-parent="6" d="M 429.49 288.14 L 465.88 242.65" stroke="#222222" stroke-width="2.8" marker-end="url(#update-arrow)"/>
+    <path data-child="6" data-parent="8" d="M 501.49 198.14 L 609.88 62.65" stroke="#222222" stroke-width="2.8" marker-end="url(#update-arrow)"/>
+    <path data-child="7" data-parent="8" d="M 563.21 282.95 L 620.53 68.02" stroke="#777777" stroke-width="1.4"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#222222">
+    <circle data-node="1" cx="124" cy="310" r="26" stroke-width="1.4"/>
+    <circle data-node="2" cx="196" cy="220" r="26" stroke-width="1.4"/>
+    <circle data-node="3" cx="268" cy="310" r="26" stroke-width="1.4"/>
+    <circle data-node="4" cx="340" cy="130" r="26" stroke-width="1.4"/>
+    <circle data-node="5" cx="412" cy="310" r="26" stroke-width="2.2"/>
+    <circle data-node="6" cx="484" cy="220" r="26" stroke-width="2.2"/>
+    <circle data-node="7" cx="556" cy="310" r="26" stroke-width="1.4"/>
+    <circle data-node="8" cx="628" cy="40" r="26" stroke-width="2.2"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#222222" stroke-width="1.3">
+    <rect x="88" y="364" width="576" height="42"/>
+    <line x1="160" y1="364" x2="160" y2="406"/>
+    <line x1="232" y1="364" x2="232" y2="406"/>
+    <line x1="304" y1="364" x2="304" y2="406"/>
+    <line x1="376" y1="364" x2="376" y2="406"/>
+    <line x1="448" y1="364" x2="448" y2="406"/>
+    <line x1="520" y1="364" x2="520" y2="406"/>
+    <line x1="592" y1="364" x2="592" y2="406"/>
+  </g>
+  <g fill="#222222" font-family="'Times New Roman', serif" font-size="21" text-anchor="middle" dominant-baseline="central">
+    <text x="124" y="310">c[1]</text>
+    <text x="124" y="385">a[1]</text>
+    <text x="196" y="220">c[2]</text>
+    <text x="196" y="385">a[2]</text>
+    <text x="268" y="310">c[3]</text>
+    <text x="268" y="385">a[3]</text>
+    <text x="340" y="130">c[4]</text>
+    <text x="340" y="385">a[4]</text>
+    <text x="412" y="310">c[5]</text>
+    <text x="412" y="385">a[5]</text>
+    <text x="484" y="220">c[6]</text>
+    <text x="484" y="385">a[6]</text>
+    <text x="556" y="310">c[7]</text>
+    <text x="556" y="385">a[7]</text>
+    <text x="628" y="40">c[8]</text>
+    <text x="628" y="385">a[8]</text>
+  </g>
+  <text x="18" y="391" font-family="'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#222222">原数组</text>
+</svg>
