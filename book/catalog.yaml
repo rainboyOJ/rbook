@@ -64,6 +64,15 @@
       search_aliases: [二分答案, 答案二分]
     - title: "题目"
       path: "practice.md"
+- title: "分治"
+  path: "divide_and_conquer"
+  children:
+    - title: "分治与归并排序"
+      path: "merge-sort"
+      search_aliases: [mergesort, 逆序对]
+    - title: "根号分治"
+      path: "sqrt-decomposition"
+      search_aliases: [阈值分治, 轻重分类, sqrtdecomposition]
 - title: "枚举与排列组合"
   path: "enumeration_permutaion_combination/"
   children:

@@ -7,15 +7,13 @@ rbook:
 [[TOC]]
 
 
-根据均值不等式，$A_n \geqslant G_n$
-
-可以得到
+设序列长度为 $n$，块长为 $s$。若一次操作的代价由散块元素数和整块数决定，复杂度为 $O(s+n/s)$。由均值不等式可得
 
 $$
-s+\frac{n}{s} = \frac{2s + 2\frac{n}{s}}{2} \leqslant \sqrt[2]{2s + 2\frac{n}{s}} = 2\sqrt[2]{n}
+s+\frac{n}{s}\geqslant 2\sqrt{s\cdot\frac{n}{s}}=2\sqrt n.
 $$
 
-显然当$s = sqrt[2]{n}$时成立，且取到最小值
+当 $s=n/s$ 时取等。实现时选接近 $\sqrt n$ 的整数块长，两项开销均为 $O(\sqrt n)$。[[[rbook: sqrt-decomposition]]] 也通过选阈值平衡两项开销。
 
 ## 例题
 
